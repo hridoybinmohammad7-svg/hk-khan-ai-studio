@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- AI provider calls live only in `src/lib/*.server.ts`, reached through server functions in `src/lib/*.functions.ts`; credentials are read from server secrets and never use a `VITE_` prefix. Why: keys must never reach the browser.
+- The model catalog and request rules are in `src/lib/ai-models.ts`, shared by the form and the server validator; add a model there and a matching branch in `image-edit.server.ts`, then rerun `bunx ai-gateway generate` with every model slug. Why: one allow-list, typed per model.
+- An AI call that returns no image returns `{ ok: false, error }`; never substitute a placeholder or the original image. Why: results must always be real.
